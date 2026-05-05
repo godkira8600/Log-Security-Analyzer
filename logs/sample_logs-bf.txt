@@ -1,0 +1,9 @@
+WARNING Failed login from 45.67.23.10
+WARNING Failed login from 45.67.23.10
+WARNING Failed login from 45.67.23.10
+WARNING Failed login from 45.67.23.10
+WARNING Failed login from 45.67.23.10
+ERROR Multiple failed login attempts detected from 45.67.23.10
+INFO User login success from 192.168.1.22
+WARNING Failed login from 78.90.12.5
+WARNING Failed login from 78.90.12.5

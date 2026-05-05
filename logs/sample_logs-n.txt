@@ -1,0 +1,8 @@
+INFO User login success from 192.168.1.10
+INFO User logout from 192.168.1.10
+INFO File accessed by employee1
+INFO Backup completed successfully
+INFO User login success from 192.168.1.15
+INFO Password changed for employee2
+INFO System health check completed
+INFO User session expired for 192.168.1.15

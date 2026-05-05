@@ -1,0 +1,12 @@
+INFO User login success from 192.168.1.2
+WARNING Failed login from 10.0.0.12
+INFO File downloaded by admin
+ERROR Unauthorized access attempt from 172.16.0.4
+WARNING Failed login from 10.0.0.12
+WARNING Failed login from 10.0.0.12
+INFO Password reset for user3
+WARNING Failed login from 203.0.113.10
+WARNING Failed login from 203.0.113.10
+WARNING Failed login from 203.0.113.10
+INFO User logout from 192.168.1.2
+ERROR Suspicious file execution from 172.16.0.4

@@ -1,45 +1,31 @@
-import re
-from collections import Counter
+from detectors import failed_login_detector as f
+from detectors import unauthorized_access_detector as u
 
+with open('logs/sample_logs-m.txt', 'r', encoding='utf-8') as z:
+        logs = z.readlines()
 
-def sus_ip():
-    with open('logs/sample_logs-m.txt', 'r', encoding='utf-8') as f:
-        logs = f.readlines()
-        sus_f=False
-        ip_pattern = r'\b(?:\d{1,3}\.){3}\d{1,3}\b'
-        allips = []
-        for line in logs:
-            if "Failed login" in line:
-                allips.extend(re.findall(ip_pattern, line))
-        ip_attempts = Counter(allips)
-        print("---------Failed Login Attempts---------\n")
-        
-        print(f"Total Number Of Attempts : {sum(ip_attempts.values())}")
-        print("\n")
-        for ip, attempts in ip_attempts.items():
+f.failed_login(logs)
+u.unauthorized_access(logs)
+
+for ip, attempts in ip_attempts.items():
             if attempts < 3:
-                print(f"[LOW RISK]IP {ip} has {attempts} failed login attempts.")
+                print(f"[LOW RISK] IP {ip} has {attempts} failed login attempts.")
+
+            elif attempts >= 3 and attempts < 5:
+                print(f"[MEDIUM RISK] IP {ip} has {attempts} failed login attempts.")
                 sus_f=True
-            if attempts >= 3 and attempts < 5:
-                print(f"[MEDIUM RISK]IP {ip} has {attempts} failed login attempts.")
-                sus_f=True
-            if attempts >= 5:
-                print(f"[HIGH RISK]IP {ip} has {attempts} failed login attempts.")
+            else:
+                print(f"[HIGH RISK] IP {ip} has {attempts} failed login attempts.")
                 sus_f=True
         
+print(f"\nTotal Number Of Attempts : {sum(ip_attempts.values())}")
 
-        allunips = []
-        for line in logs:
-            if "ERROR Unauthorized access attempt" in line:
-                allunips.extend(re.findall(ip_pattern, line))
-        ip_error = Counter(allunips)
-        print("\nUnauthorized Access Attempts:\n")
-        for ip, attempts in ip_error.items():
-            print(f"{ip}")
-            sus_f=True
-        
+print("\n-----------Unauthorized Access Attempts------------\n")
+for ip, attempts in ip_error.items():
+    print(f"{ip}")
+    sus_f=True
+print(f"\nTotal number of unauthorized access attempts : {sum(ip_error.values())}")
 
-        if not sus_f:
-            print("No Suspicious IPs found.")
-        print("\n---------------------------------------")
-sus_ip()
+if not sus_f:
+        print("No Suspicious IPs found.")     
+print("\n---------------------------------------")

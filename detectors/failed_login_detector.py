@@ -10,7 +10,7 @@ def failed_login(logs):
             if "Failed login" in line:
                 allips.extend(re.findall(ip_pattern, line))
         ip_attempts = Counter(allips)
-        print("---------Failed Login Attempts---------\n")
+        #print("---------Failed Login Attempts---------\n")
         
         
         # for ip, attempts in ip_attempts.items():
@@ -26,4 +26,4 @@ def failed_login(logs):
         # print(f"\nTotal Number Of Attempts : {sum(ip_attempts.values())}")
 
         # print("\n---------------------------------------")
-        return (ip_attempts, sus_f)
+        return (ip_attempts)

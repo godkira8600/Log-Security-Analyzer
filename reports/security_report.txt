@@ -1,18 +1,17 @@
 ---------Security Report---------
 
-Generated on 2026-05-07 17:51:45.544534
+Generated on 2026-05-07 18:02:23.419343
 
-Total Analyzed logs : 12
-Total Failed Login Attempts : 6
-Total Unauthorized Access Attempts : 1
+Total Analyzed logs : 9
+Total Failed Login Attempts : 7
+Total Unauthorized Access Attempts : 0
 
 -----------Failed Login---------
 
-[MEDIUM RISK] IP 10.0.0.12 --> 3
-[MEDIUM RISK] IP 203.0.113.10 --> 3
+[HIGH RISK] IP 45.67.23.10 --> 5
+[LOW RISK] IP 78.90.12.5 --> 2
 
 -----------Unauthorized Access------------
 
-[CRITICAL] Unauthorized Access From 172.16.0.4 --> 1
 
 ---------------------------------------

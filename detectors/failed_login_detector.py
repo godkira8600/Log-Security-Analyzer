@@ -10,20 +10,4 @@ def failed_login(logs):
             if "Failed login" in line:
                 allips.extend(re.findall(ip_pattern, line))
         ip_attempts = Counter(allips)
-        #print("---------Failed Login Attempts---------\n")
-        
-        
-        # for ip, attempts in ip_attempts.items():
-            # if attempts < 3:
-                # print(f"[LOW RISK] IP {ip} has {attempts} failed login attempts.")
-            # elif attempts >= 3 and attempts < 5:
-                # print(f"[MEDIUM RISK] IP {ip} has {attempts} failed login attempts.")
-                # sus_f=True
-            # else:
-                # print(f"[HIGH RISK] IP {ip} has {attempts} failed login attempts.")
-                # sus_f=True
-        
-        # print(f"\nTotal Number Of Attempts : {sum(ip_attempts.values())}")
-
-        # print("\n---------------------------------------")
         return (ip_attempts)

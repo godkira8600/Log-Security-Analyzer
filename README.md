@@ -207,43 +207,6 @@ with open('logs/your_auth.log', 'r', encoding='utf-8') as z:
 
 The detectors parse standard authentication log formats. For best results, use logs structured similarly to Linux `auth.log` or Apache/Nginx access logs.
 
----
-
-## ➕ Adding a New Detector
-
-The modular architecture makes extending the tool straightforward.
-
-**Step 1 — Create your detector in `detectors/`:**
-
-```python
-# detectors/port_scan_detector.py
-
-def port_scan(logs):
-    """
-    Detects port scan patterns from log lines.
-    Returns: dict { ip_address: scan_count }
-    """
-    ip_counts = {}
-    for line in logs:
-        if "SYN" in line or "port scan" in line.lower():
-            ip = line.split()[0]  # adjust to match your log format
-            ip_counts[ip] = ip_counts.get(ip, 0) + 1
-    return ip_counts
-```
-
-**Step 2 — Import and call it in `main.py`:**
-
-```python
-from detectors import port_scan_detector as port_scan
-
-ip_scans = port_scan.port_scan(logs)
-
-print("\n-----------Port Scan Attempts------------\n")
-for ip, count in ip_scans.items():
-    print(f"[WARNING] Port Scan From {ip} --> {count} probes")
-```
-
-No changes needed to any other file.
 
 ---
 

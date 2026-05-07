@@ -28,7 +28,15 @@ def sus_ip():
                 sus_f=True
         
 
-        
+        allunips = []
+        for line in logs:
+            if "ERROR Unauthorized access attempt" in line:
+                allunips.extend(re.findall(ip_pattern, line))
+        ip_error = Counter(allunips)
+        print("\nUnauthorized Access Attempts:\n")
+        for ip, attempts in ip_error.items():
+            print(f"{ip}")
+            sus_f=True
         
 
         if not sus_f:

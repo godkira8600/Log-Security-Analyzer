@@ -2,6 +2,7 @@ from detectors import failed_login_detector as f
 from detectors import unauthorized_access_detector as u
 from datetime import datetime
 
+sus_f=False
 with open('logs/sample_logs-m.txt', 'r', encoding='utf-8') as z:
         logs = z.readlines()
 
@@ -25,7 +26,7 @@ print(f"\nTotal Number Of Attempts : {sum(ip_attempts.values())}")
 
 print("\n-----------Unauthorized Access Attempts------------\n")
 for ip, attempts in ip_error.items():
-    print(f"{ip}")
+    print(f"[CRITICAL] Unauthorized Access From {ip} --> {attempts}")
     sus_f=True
 print(f"\nTotal number of unauthorized access attempts : {sum(ip_error.values())}")
 
@@ -35,7 +36,7 @@ print("\n---------------------------------------")
 
 #Report section
 
-with open('security_report.txt', 'w', encoding='utf-8') as report:
+with open('reports/security_report.txt', 'w', encoding='utf-8') as report:
     report.write("---------Security Report---------\n\n")
 
     report.write(f"Generated on {datetime.now()}\n\n")
@@ -57,7 +58,7 @@ with open('security_report.txt', 'w', encoding='utf-8') as report:
         
     report.write("\n-----------Unauthorized Access------------\n\n")
     for ip, attempts in ip_error.items():
-        report.write(f"{ip}\n")
+        report.write(f"[CRITICAL] Unauthorized Access From {ip} --> {attempts}\n")
         sus_f=True
 
     if not sus_f:

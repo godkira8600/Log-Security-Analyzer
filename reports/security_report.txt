@@ -1,0 +1,18 @@
+---------Security Report---------
+
+Generated on 2026-05-07 17:51:45.544534
+
+Total Analyzed logs : 12
+Total Failed Login Attempts : 6
+Total Unauthorized Access Attempts : 1
+
+-----------Failed Login---------
+
+[MEDIUM RISK] IP 10.0.0.12 --> 3
+[MEDIUM RISK] IP 203.0.113.10 --> 3
+
+-----------Unauthorized Access------------
+
+[CRITICAL] Unauthorized Access From 172.16.0.4 --> 1
+
+---------------------------------------
